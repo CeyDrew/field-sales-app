@@ -10,6 +10,7 @@ import 'fakes.dart';
 final class FakeFieldServer {
   final Map<int, double> prices = {3: 129.9, 4: 45.5};
   final Map<int, int> stock = {3: 100, 4: 2};
+  final Map<int, String> productNames = {};
   final Map<String, Map<String, dynamic>> _orders = {};
   final Map<String, Map<String, dynamic>> _visits = {};
   final List<String> received = [];
@@ -90,7 +91,7 @@ final class FakeFieldServer {
                 'id': id,
                 'sku': 'SKU-$id',
                 'barcode': '86900000000$id',
-                'name': 'Ürün $id',
+                'name': productNames[id] ?? 'Ürün $id',
                 'category': 'Gıda',
                 'unit': 'Adet',
                 'unitPrice': price,
@@ -155,7 +156,8 @@ final class FakeFieldServer {
           for (final l in lines)
             {
               'productId': l['productId'],
-              'productName': 'Ürün ${l['productId']}',
+              'productName':
+                  productNames[l['productId']] ?? 'Ürün ${l['productId']}',
               'quantity': l['quantity'],
               'unitPrice': l['unitPrice'],
               'discountRate': 0,

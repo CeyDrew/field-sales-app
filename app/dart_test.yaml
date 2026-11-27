@@ -1,0 +1,4 @@
+tags:
+  golden: {}
+  screenshots:
+    skip: "README images; run with --tags screenshots --run-skipped --update-goldens"

@@ -130,9 +130,24 @@ class _PriceConflict extends ConsumerWidget {
             ),
             const SizedBox(height: 8),
             for (final l in changed)
-              Text(
-                '${l.productName}: ${money(l.unitPriceCents)} → '
-                '${money(l.serverUnitPriceCents!)}',
+              Text.rich(
+                TextSpan(
+                  text: '${l.productName}: ${money(l.unitPriceCents)} ',
+                  children: [
+                    WidgetSpan(
+                      alignment: PlaceholderAlignment.middle,
+                      child: Icon(
+                        Icons.arrow_forward,
+                        size: 16,
+                        semanticLabel: l10n.priceBecomes,
+                      ),
+                    ),
+                    TextSpan(
+                      text: ' ${money(l.serverUnitPriceCents!)}',
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                  ],
+                ),
               ),
             const SizedBox(height: 8),
             Text(l10n.newTotal(money(newTotal))),

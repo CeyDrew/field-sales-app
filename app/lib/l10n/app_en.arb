@@ -132,5 +132,11 @@
   "visitNote": "Visit note",
   "visitDone": "Visit done",
   "nextStop": "Next: {name}",
-  "logoutWithUnsent": "{count} operations are not sent yet. They stay on the device and are sent when the same account signs in again. Signing in with another account deletes them."
+  "logoutWithUnsent": "{count} operations are not sent yet. They stay on the device and are sent when the same account signs in again. Signing in with another account deletes them.",
+  "theme": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "language": "Language",
+  "priceBecomes": "becomes"
 }

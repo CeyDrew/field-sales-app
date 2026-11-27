@@ -30,9 +30,17 @@ class _NoDevice extends DeviceServices {
 ///
 /// Shared by the widget test (runs on any host) and the integration test
 /// (runs on an Android emulator in CI). Only the server is fake.
-Future<void> offlineOrderFlow(WidgetTester tester) async {
+///
+/// [capture] is called at each demo step (the README GIF is built from it);
+/// [server] lets the caller dress the fake server with demo data.
+Future<void> offlineOrderFlow(
+  WidgetTester tester, {
+  Future<void> Function(String step)? capture,
+  FakeFieldServer? server,
+}) async {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
-  final server = FakeFieldServer();
+  server ??= FakeFieldServer();
+  Future<void> shot(String step) async => capture?.call(step);
   final online = StreamController<bool>.broadcast();
   final db = AppDatabase(NativeDatabase.memory());
   final storage = MemorySecureStore();
@@ -62,7 +70,10 @@ Future<void> offlineOrderFlow(WidgetTester tester) async {
         onlineProvider.overrideWith((ref) => online.stream),
         deviceServicesProvider.overrideWithValue(const _NoDevice()),
       ],
-      child: const FieldSalesApp(),
+      child: const RepaintBoundary(
+        key: ValueKey('screen'),
+        child: FieldSalesApp(),
+      ),
     ),
   );
   await settle();
@@ -81,20 +92,27 @@ Future<void> offlineOrderFlow(WidgetTester tester) async {
   await tester.tap(find.text('Müşteriler'));
   await settle();
   expect(find.text('Kahveci Endüstri'), findsOneWidget);
+  await shot('1_online');
 
   // Airplane mode: the order is taken and saved locally.
   server.online = false;
   online.add(false);
+  await settle();
+  await shot('2_offline');
   await tester.tap(find.text('Kahveci Endüstri'));
   await settle();
   await tester.tap(find.byKey(const Key('customer.newOrder')));
   await settle();
   await tester.tap(find.byKey(const ValueKey('cart.add.3')));
   await settle();
+  await tester.tap(find.byKey(const ValueKey('cart.add.3')));
+  await settle();
+  await shot('3_cart');
   await tester.tap(find.byKey(const Key('cart.place')));
   await settle();
   expect(find.text('Bekliyor'), findsOneWidget);
   expect(server.orders, isEmpty);
+  await shot('4_pending');
 
   // Connection back: the trigger syncs and the order goes out once.
   server.online = true;
@@ -104,6 +122,7 @@ Future<void> offlineOrderFlow(WidgetTester tester) async {
   expect(server.orders, hasLength(1));
   expect(find.text('SM-2026-000900'), findsOneWidget);
   expect(find.text('Onaylandı'), findsOneWidget);
+  await shot('5_confirmed');
 
   await tester.pumpWidget(const SizedBox());
   await tester.pump(Duration.zero);

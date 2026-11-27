@@ -7,3 +7,4 @@ Thumbs.db
 # Kişisel plan ve öğrenme notları (yerel)
 PLAN.md
 docs/notlar/
+*.stackdump

@@ -1,4 +1,5 @@
 import 'package:field_sales/core/network/network_providers.dart';
+import 'package:field_sales/core/preferences/preferences.dart';
 import 'package:field_sales/core/router/app_router.dart';
 import 'package:field_sales/core/theme/app_theme.dart';
 import 'package:field_sales/features/auth/presentation/session_controller.dart';
@@ -48,12 +49,16 @@ class _FieldSalesAppState extends ConsumerState<FieldSalesApp> {
   @override
   Widget build(BuildContext context) {
     final router = ref.watch(routerProvider);
+    final prefs = ref.watch(preferencesControllerProvider);
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
+      themeMode: prefs.themeMode,
+      locale: prefs.locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
+      debugShowCheckedModeBanner: false,
       routerConfig: router,
     );
   }

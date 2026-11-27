@@ -6,14 +6,20 @@ import 'package:field_sales/core/background/background_sync.dart';
 import 'package:field_sales/core/config/app_config.dart';
 import 'package:field_sales/core/deeplink/deep_links.dart';
 import 'package:field_sales/core/notifications/sync_notifications.dart';
+import 'package:field_sales/core/preferences/preferences.dart';
 import 'package:field_sales/core/router/app_router.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> bootstrap(AppConfig config) async {
   WidgetsFlutterBinding.ensureInitialized();
+  final prefs = await SharedPreferences.getInstance();
   final container = ProviderContainer(
-    overrides: [appConfigProvider.overrideWithValue(config)],
+    overrides: [
+      appConfigProvider.overrideWithValue(config),
+      sharedPreferencesProvider.overrideWithValue(prefs),
+    ],
   );
   runApp(
     UncontrolledProviderScope(

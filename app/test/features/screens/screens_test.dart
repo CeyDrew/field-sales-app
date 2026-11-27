@@ -110,7 +110,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('order.conflict')), findsOneWidget);
-    expect(find.textContaining('₺129,90 → ₺149,90'), findsOneWidget);
+    expect(find.textContaining('₺129,90', findRichText: true), findsWidgets);
+    expect(find.textContaining('₺149,90', findRichText: true), findsWidgets);
 
     await tester.tap(find.byKey(const Key('order.conflict.accept')));
     await tester.runAsync(

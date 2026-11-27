@@ -38,7 +38,7 @@ jobs:
       - name: Test (unit, widget, golden, flow)
         run: |
           set -o pipefail
-          flutter test --coverage | tee test.log
+          flutter test --coverage --reporter expanded | tee test.log
       - name: Coverage (generated code excluded, minimum 70%)
         run: dart run tool/coverage.dart --min 70 --badge coverage.json
       - name: Test count badge

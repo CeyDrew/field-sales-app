@@ -294,5 +294,11 @@
         "type": "int"
       }
     }
-  }
+  },
+  "theme": "Tema",
+  "themeSystem": "Sistem",
+  "themeLight": "Açık",
+  "themeDark": "Koyu",
+  "language": "Dil",
+  "priceBecomes": "yeni fiyat"
 }
