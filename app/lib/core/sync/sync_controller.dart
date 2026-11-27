@@ -9,6 +9,8 @@ import 'package:field_sales/core/sync/pull_applier.dart';
 import 'package:field_sales/core/sync/sync_api.dart';
 import 'package:field_sales/core/sync/sync_engine.dart';
 import 'package:field_sales/features/auth/presentation/session_controller.dart';
+import 'package:field_sales/features/deliveries/data/deliveries_repository.dart';
+import 'package:field_sales/features/deliveries/data/proof_uploader.dart';
 import 'package:field_sales/features/orders/data/orders_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -34,6 +36,11 @@ OutboxPusher outboxPusher(Ref ref) {
     api: ref.watch(syncApiProvider),
     clock: ref.watch(clockProvider),
     handlers: {OrdersRepository.createType: OrderResultHandler(db)},
+    directSenders: {
+      DeliveriesRepository.proofType: ProofUploader(
+        ref.watch(apiClientProvider),
+      ).call,
+    },
   ).call;
 }
 

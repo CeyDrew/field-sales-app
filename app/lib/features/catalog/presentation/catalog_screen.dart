@@ -1,4 +1,5 @@
 import 'package:field_sales/core/database/database_provider.dart';
+import 'package:field_sales/core/router/app_router.dart';
 import 'package:field_sales/core/sync/sync_badge.dart';
 import 'package:field_sales/core/sync/sync_controller.dart';
 import 'package:field_sales/core/util/money.dart';
@@ -6,6 +7,7 @@ import 'package:field_sales/features/catalog/data/catalog_repository.dart';
 import 'package:field_sales/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 class CatalogScreen extends ConsumerStatefulWidget {
   const CatalogScreen({super.key});
@@ -43,6 +45,19 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
               hintText: l10n.catalogSearch,
               leading: const Icon(Icons.search),
               onChanged: (value) => setState(() => _query = value),
+              trailing: [
+                IconButton(
+                  key: const Key('catalog.scan'),
+                  tooltip: l10n.scanBarcode,
+                  icon: const Icon(Icons.qr_code_scanner),
+                  onPressed: () async {
+                    final code = await context.push<String>(Routes.scan);
+                    if (code == null) return;
+                    _search.text = code;
+                    setState(() => _query = code);
+                  },
+                ),
+              ],
             ),
           ),
         ),

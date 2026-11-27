@@ -64,6 +64,8 @@ final class FakeAdapter implements HttpClientAdapter {
     Future<void>? cancelFuture,
   ) async {
     requests.add(options);
+    // Read the body like a real socket would, so multipart file handles close.
+    await requestStream?.drain<void>();
     final response = await handler(options);
     return ResponseBody.fromString(
       response.body == null ? '' : jsonEncode(response.body),
@@ -77,3 +79,11 @@ final class FakeAdapter implements HttpClientAdapter {
   @override
   void close({bool force = false}) {}
 }
+
+const testDriver = AppUser(
+  id: 'd1',
+  email: 'surucu@erp.local',
+  fullName: 'Mert Sürücü',
+  roles: ['Surucu'],
+  driverId: 1,
+);

@@ -182,5 +182,69 @@
   "opCheckOut": "Ziyaret çıkışı",
   "opDeliveryComplete": "Teslimat",
   "opDeliveryFail": "Teslim edilemedi",
-  "opLocation": "Konum"
+  "opLocation": "Konum",
+  "navDeliveries": "Teslimatlar",
+  "optimiseRoute": "Rotayı optimize et",
+  "routeOptimised": "Rota bulunduğunuz yerden en kısa sıraya göre dizildi.",
+  "routeOptimisedNoGps": "Konum alınamadı; rota ilk duraktan başlayarak dizildi.",
+  "deliveriesProgress": "{done}/{total} teslimat tamamlandı",
+  "@deliveriesProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "noDeliveries": "Bugün için atanmış teslimat yok.",
+  "deliveryDelivered": "Teslim edildi",
+  "deliveryFailed": "Teslim edilemedi",
+  "deliveryAssigned": "Bekliyor",
+  "call": "Ara",
+  "navigate": "Yol tarifi",
+  "scanLabel": "Etiketi okut",
+  "labelMatches": "Etiket bu siparişle eşleşiyor.",
+  "labelMismatch": "Etiket başka bir siparişe ait!",
+  "items": "Kalemler",
+  "deliveredTo": "{name} teslim aldı · {time}",
+  "@deliveredTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "failedBecause": "Teslim edilemedi: {reason}",
+  "@failedBecause": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "cannotDeliver": "Teslim edilemedi",
+  "deliver": "Teslim et",
+  "reasonCustomerAbsent": "Müşteri yerinde yok",
+  "reasonAddressNotFound": "Adres bulunamadı",
+  "reasonRefused": "Müşteri teslim almadı",
+  "reasonDamaged": "Ürün hasarlı",
+  "reasonOther": "Diğer",
+  "noteRequired": "Açıklama (zorunlu)",
+  "noteOptional": "Not (isteğe bağlı)",
+  "save": "Kaydet",
+  "proofTitle": "Teslimat kanıtı",
+  "recipientName": "Teslim alan kişi",
+  "takePhoto": "Fotoğraf çek",
+  "retakePhoto": "Fotoğrafı yeniden çek",
+  "signature": "İmza",
+  "clear": "Temizle",
+  "completeDelivery": "Teslimatı tamamla",
+  "scanTitle": "Barkod okut",
+  "torch": "Fener",
+  "scanBarcode": "Barkodla ara"
 }

@@ -111,3 +111,14 @@ bytes) kontrol edilir. Yalnızca teslimatın sürücüsü. `204`. Tekrar yüklem
 ## POST /devices
 
 `{ installationId, platform: "android|ios", appVersion, pushToken? }` → `204` (kullanıcı + installationId upsert).
+
+## Uygulamadaki farklar (backend, faz 2)
+
+- Pasif ürünler `products` içinde gelmez, yalnızca tombstone olarak gelir (`isActive` hep `true`).
+- `Idempotency-Key` eksik ya da UUID değilse `400`, `code: "validation"`.
+- Doğrulama hataları (kanıt dosyası tipi/boyutu dahil) `400` ValidationProblemDetails.
+- Push `data`: ziyaret işlemleri güncel ziyaret nesnesi; `delivery.complete` → `{deliveryId, status, orderStatus}`;
+  `delivery.fail` → `{deliveryId, status, failureReason}`; `location.batch` → `{accepted, duplicates}`.
+  Aynı işlem id'si farklı gövdeyle → `rejected`, `code: "validation"`.
+- Ziyaret ve teslimat senkronu son 7 günün `plannedDate`'i ile sınırlı; yönetici tüm teslimatları görür.
+- Demo planlayıcı sevk ettiği siparişe fatura da keser; şehirde yeterli onaylı sipariş yoksa demo sipariş üretir.

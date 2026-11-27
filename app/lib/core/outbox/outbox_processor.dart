@@ -22,6 +22,10 @@ final class _NoopHandler extends OutboxResultHandler {
   const _NoopHandler();
 }
 
+/// Sends a single entry outside `/sync/push` (e.g. a multipart upload).
+/// Throws an [ApiFailure] on failure.
+typedef DirectSender = Future<void> Function(OutboxEntry entry);
+
 /// Sends due outbox entries in order, batch by batch, and records the
 /// server's answer per entry.
 ///
@@ -36,12 +40,14 @@ final class OutboxProcessor {
     required AppDatabase db,
     required SyncApi api,
     required Map<String, OutboxResultHandler> handlers,
+    Map<String, DirectSender> directSenders = const {},
     DateTime Function()? clock,
     Random? random,
   }) : _db = db,
        _outbox = Outbox(db),
        _api = api,
        _handlers = handlers,
+       _direct = directSenders,
        _clock = clock ?? DateTime.now,
        _random = random;
 
@@ -49,49 +55,76 @@ final class OutboxProcessor {
   final Outbox _outbox;
   final SyncApi _api;
   final Map<String, OutboxResultHandler> _handlers;
+  final Map<String, DirectSender> _direct;
   final DateTime Function() _clock;
   final Random? _random;
 
   Future<void> call() async {
     await _outbox.recoverInterrupted();
     while (true) {
-      final batch = await _outbox.due(_clock(), limit: SyncApi.maxPushBatch);
-      if (batch.isEmpty) return;
-      await _outbox.markSending(batch.map((e) => e.id));
+      final due = await _outbox.due(_clock(), limit: SyncApi.maxPushBatch);
+      if (due.isEmpty) return;
+      final batch = due.where((e) => !_direct.containsKey(e.type)).toList();
+      final direct = due.where((e) => _direct.containsKey(e.type)).toList();
+      await _outbox.markSending(due.map((e) => e.id));
+      if (batch.isNotEmpty) await _pushBatch(batch);
+      for (final entry in direct) {
+        await _sendDirect(entry);
+      }
+      if (due.length < SyncApi.maxPushBatch) return;
+    }
+  }
 
-      final List<PushResult> results;
-      try {
-        results = await _api.push([
-          for (final e in batch)
-            PushOperation(
-              id: e.id,
-              type: e.type,
-              payload: jsonDecode(e.payload) as Map<String, dynamic>,
-            ),
-        ]);
-      } on ApiFailure catch (failure) {
-        if (failure is ValidationFailure || failure is ForbiddenFailure) {
-          for (final e in batch) {
-            await _reject(e, failure.message);
-          }
-          continue;
-        }
+  Future<void> _pushBatch(List<OutboxEntry> batch) async {
+    final List<PushResult> results;
+    try {
+      results = await _api.push([
+        for (final e in batch)
+          PushOperation(
+            id: e.id,
+            type: e.type,
+            payload: jsonDecode(e.payload) as Map<String, dynamic>,
+          ),
+      ]);
+    } on ApiFailure catch (failure) {
+      if (failure is ValidationFailure || failure is ForbiddenFailure) {
         for (final e in batch) {
-          await _outbox.markFailed(
-            e,
-            now: _clock(),
-            error: failure.message,
-            random: _random,
-          );
+          await _reject(e, failure.message);
         }
+        return;
+      }
+      for (final e in batch) {
+        await _outbox.markFailed(
+          e,
+          now: _clock(),
+          error: failure.message,
+          random: _random,
+        );
+      }
+      rethrow;
+    }
+
+    final byId = {for (final r in results) r.id: r};
+    for (final entry in batch) {
+      await _record(entry, byId[entry.id]);
+    }
+  }
+
+  Future<void> _sendDirect(OutboxEntry entry) async {
+    try {
+      await _direct[entry.type]!(entry);
+      await _outbox.remove(entry.id);
+    } on ApiFailure catch (failure) {
+      if (failure.isTransient) {
+        await _outbox.markFailed(
+          entry,
+          now: _clock(),
+          error: failure.message,
+          random: _random,
+        );
         rethrow;
       }
-
-      final byId = {for (final r in results) r.id: r};
-      for (final entry in batch) {
-        await _record(entry, byId[entry.id]);
-      }
-      if (batch.length < SyncApi.maxPushBatch) return;
+      await _reject(entry, failure.message);
     }
   }
 

@@ -123,6 +123,9 @@ class Deliveries extends Table {
   TextColumn get orderNumber => text()();
   TextColumn get plannedDate => text()();
   IntColumn get sequence => integer()();
+
+  /// Device-side stop order after "optimize route"; null = server sequence.
+  IntColumn get routeOrder => integer().nullable()();
   TextColumn get status => text()();
   TextColumn get customerName => text()();
   TextColumn get address => text().nullable()();

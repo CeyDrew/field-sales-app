@@ -1,3 +1,4 @@
+import 'package:field_sales/core/device/scanner_screen.dart';
 import 'package:field_sales/features/auth/domain/auth_state.dart';
 import 'package:field_sales/features/auth/presentation/login_screen.dart';
 import 'package:field_sales/features/auth/presentation/pin_screen.dart';
@@ -6,6 +7,9 @@ import 'package:field_sales/features/auth/presentation/splash_screen.dart';
 import 'package:field_sales/features/catalog/presentation/catalog_screen.dart';
 import 'package:field_sales/features/customers/presentation/customer_detail_screen.dart';
 import 'package:field_sales/features/customers/presentation/customers_screen.dart';
+import 'package:field_sales/features/deliveries/presentation/deliveries_screen.dart';
+import 'package:field_sales/features/deliveries/presentation/delivery_detail_screen.dart';
+import 'package:field_sales/features/deliveries/presentation/proof_screen.dart';
 import 'package:field_sales/features/home/presentation/home_shell.dart';
 import 'package:field_sales/features/home/presentation/today_screen.dart';
 import 'package:field_sales/features/orders/presentation/cart_screen.dart';
@@ -25,10 +29,16 @@ abstract final class Routes {
   static const customers = '/customers';
   static const catalog = '/catalog';
   static const orders = '/orders';
+  static const deliveries = '/deliveries';
   static const sync = '/sync';
+  static const scan = '/scan';
 
   static const Set<String> _gates = {splash, login, pinSetup, lock};
+  static const List<String> _salesOnly = [customers, catalog, orders];
 }
+
+/// Shell branches in a fixed order; the shell shows a role's subset.
+enum AppTab { today, customers, catalog, orders, deliveries, sync }
 
 /// Pure redirect rule so it can be tested without a widget tree.
 String? authRedirect(AuthState? state, String location) {
@@ -37,7 +47,15 @@ String? authRedirect(AuthState? state, String location) {
     SignedOut() => Routes.login,
     NeedsPin() => Routes.pinSetup,
     Locked() => Routes.lock,
-    SignedIn() => Routes._gates.contains(location) ? Routes.today : null,
+    SignedIn(:final user) when Routes._gates.contains(location) =>
+      user.isDriver ? Routes.deliveries : Routes.today,
+    SignedIn(:final user)
+        when user.isDriver && Routes._salesOnly.any(location.startsWith) =>
+      Routes.deliveries,
+    SignedIn(:final user)
+        when !user.isDriver && location.startsWith(Routes.deliveries) =>
+      Routes.today,
+    SignedIn() => null,
   };
   return target == location ? null : target;
 }
@@ -75,75 +93,82 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.lock,
         builder: (context, state) => const PinScreen(mode: PinMode.unlock),
       ),
+      GoRoute(
+        path: Routes.scan,
+        builder: (context, state) => const ScannerScreen(),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => HomeShell(navigationShell: shell),
         branches: [
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: Routes.today,
-                builder: (context, state) => const TodayScreen(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: Routes.customers,
-                builder: (context, state) => const CustomersScreen(),
-                routes: [
-                  GoRoute(
-                    path: ':id',
-                    builder: (context, state) => CustomerDetailScreen(
-                      customerId: int.parse(state.pathParameters['id']!),
-                    ),
-                    routes: [
-                      GoRoute(
-                        path: 'order',
-                        builder: (context, state) => CartScreen(
-                          customerId: int.parse(state.pathParameters['id']!),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: Routes.catalog,
-                builder: (context, state) => const CatalogScreen(),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: Routes.orders,
-                builder: (context, state) => const OrdersScreen(),
-                routes: [
-                  GoRoute(
-                    path: ':localId',
-                    builder: (context, state) => OrderDetailScreen(
-                      localId: int.parse(state.pathParameters['localId']!),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: Routes.sync,
-                builder: (context, state) => const SyncScreen(),
-              ),
-            ],
-          ),
+          for (final tab in AppTab.values)
+            StatefulShellBranch(routes: [_routeFor(tab)]),
         ],
       ),
     ],
   );
 });
+
+int _id(GoRouterState state, String name) =>
+    int.parse(state.pathParameters[name]!);
+
+GoRoute _routeFor(AppTab tab) => switch (tab) {
+  AppTab.today => GoRoute(
+    path: Routes.today,
+    builder: (context, state) => const TodayScreen(),
+  ),
+  AppTab.customers => GoRoute(
+    path: Routes.customers,
+    builder: (context, state) => const CustomersScreen(),
+    routes: [
+      GoRoute(
+        path: ':id',
+        builder: (context, state) =>
+            CustomerDetailScreen(customerId: _id(state, 'id')),
+        routes: [
+          GoRoute(
+            path: 'order',
+            builder: (context, state) =>
+                CartScreen(customerId: _id(state, 'id')),
+          ),
+        ],
+      ),
+    ],
+  ),
+  AppTab.catalog => GoRoute(
+    path: Routes.catalog,
+    builder: (context, state) => const CatalogScreen(),
+  ),
+  AppTab.orders => GoRoute(
+    path: Routes.orders,
+    builder: (context, state) => const OrdersScreen(),
+    routes: [
+      GoRoute(
+        path: ':localId',
+        builder: (context, state) =>
+            OrderDetailScreen(localId: _id(state, 'localId')),
+      ),
+    ],
+  ),
+  AppTab.deliveries => GoRoute(
+    path: Routes.deliveries,
+    builder: (context, state) => const DeliveriesScreen(),
+    routes: [
+      GoRoute(
+        path: ':id',
+        builder: (context, state) =>
+            DeliveryDetailScreen(deliveryId: _id(state, 'id')),
+        routes: [
+          GoRoute(
+            path: 'proof',
+            builder: (context, state) =>
+                ProofScreen(deliveryId: _id(state, 'id')),
+          ),
+        ],
+      ),
+    ],
+  ),
+  AppTab.sync => GoRoute(
+    path: Routes.sync,
+    builder: (context, state) => const SyncScreen(),
+  ),
+};

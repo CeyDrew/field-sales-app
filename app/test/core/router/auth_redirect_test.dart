@@ -24,4 +24,20 @@ void main() {
   test('no redirect loop when already on the target', () {
     expect(authRedirect(const SignedOut(), Routes.login), isNull);
   });
+
+  test('drivers land on deliveries and cannot open sales screens', () {
+    expect(
+      authRedirect(const SignedIn(testDriver), Routes.login),
+      Routes.deliveries,
+    );
+    expect(
+      authRedirect(const SignedIn(testDriver), '/customers/4'),
+      Routes.deliveries,
+    );
+    expect(authRedirect(const SignedIn(testDriver), Routes.sync), isNull);
+    expect(
+      authRedirect(const SignedIn(testUser), '/deliveries/3'),
+      Routes.today,
+    );
+  });
 }
