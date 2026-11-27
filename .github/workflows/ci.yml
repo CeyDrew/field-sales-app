@@ -36,7 +36,9 @@ jobs:
         run: dart format --output=none --set-exit-if-changed $(git ls-files '*.dart')
       - run: flutter analyze
       - name: Test (unit, widget, golden, flow)
-        run: flutter test --coverage | tee test.log
+        run: |
+          set -o pipefail
+          flutter test --coverage | tee test.log
       - name: Coverage (generated code excluded, minimum 70%)
         run: dart run tool/coverage.dart --min 70 --badge coverage.json
       - name: Test count badge

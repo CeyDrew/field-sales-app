@@ -50,3 +50,4 @@ app.*.map.json
 *.drift.dart
 lib/l10n/generated/
 coverage/
+test/ui/failures/
