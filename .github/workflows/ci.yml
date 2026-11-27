@@ -43,7 +43,7 @@ jobs:
         run: dart run tool/coverage.dart --min 70 --badge coverage.json
       - name: Test count badge
         run: |
-          count=$(grep -oE '\+[0-9]+: All tests passed' test.log | tail -1 | grep -oE '[0-9]+')
+          count=$(grep -oE '\+[0-9]+( ~[0-9]+)?: All tests passed' test.log | tail -1 | grep -oE '^\+[0-9]+' | tr -d '+')
           echo "{\"schemaVersion\":1,\"label\":\"tests\",\"message\":\"$count passed\",\"color\":\"brightgreen\"}" > tests.json
       - uses: actions/upload-artifact@v5
         with:
