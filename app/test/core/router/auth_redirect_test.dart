@@ -4,40 +4,39 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/fakes.dart';
 
+String? go(AuthState? state, String location) =>
+    authRedirect(state, Uri.parse(location));
+
 void main() {
   test('every session state has one home', () {
-    expect(authRedirect(null, Routes.today), Routes.splash);
-    expect(authRedirect(const SignedOut(), Routes.orders), Routes.login);
-    expect(
-      authRedirect(const NeedsPin(testUser), Routes.login),
-      Routes.pinSetup,
-    );
-    expect(authRedirect(const Locked(testUser), Routes.today), Routes.lock);
+    expect(go(null, Routes.today), Routes.splash);
+    expect(go(const SignedOut(), Routes.today), Routes.login);
+    expect(go(const NeedsPin(testUser), Routes.login), Routes.pinSetup);
+    expect(go(const Locked(testUser), Routes.today), Routes.lock);
   });
 
   test('signed-in users leave the gates but keep deep links', () {
-    expect(authRedirect(const SignedIn(testUser), Routes.login), Routes.today);
-    expect(authRedirect(const SignedIn(testUser), Routes.lock), Routes.today);
-    expect(authRedirect(const SignedIn(testUser), Routes.orders), isNull);
+    expect(go(const SignedIn(testUser), Routes.login), Routes.today);
+    expect(go(const SignedIn(testUser), Routes.lock), Routes.today);
+    expect(go(const SignedIn(testUser), '/orders/12'), isNull);
+  });
+
+  test('a deep link survives the lock screen', () {
+    final toLock = go(const Locked(testUser), '/orders/12');
+    expect(toLock, '/lock?from=%2Forders%2F12');
+
+    expect(go(const Locked(testUser), toLock!), isNull, reason: 'no loop');
+    expect(go(const SignedIn(testUser), toLock), '/orders/12');
   });
 
   test('no redirect loop when already on the target', () {
-    expect(authRedirect(const SignedOut(), Routes.login), isNull);
+    expect(go(const SignedOut(), Routes.login), isNull);
   });
 
   test('drivers land on deliveries and cannot open sales screens', () {
-    expect(
-      authRedirect(const SignedIn(testDriver), Routes.login),
-      Routes.deliveries,
-    );
-    expect(
-      authRedirect(const SignedIn(testDriver), '/customers/4'),
-      Routes.deliveries,
-    );
-    expect(authRedirect(const SignedIn(testDriver), Routes.sync), isNull);
-    expect(
-      authRedirect(const SignedIn(testUser), '/deliveries/3'),
-      Routes.today,
-    );
+    expect(go(const SignedIn(testDriver), Routes.login), Routes.deliveries);
+    expect(go(const SignedIn(testDriver), '/customers/4'), Routes.deliveries);
+    expect(go(const SignedIn(testDriver), Routes.sync), isNull);
+    expect(go(const SignedIn(testUser), '/deliveries/3'), Routes.today);
   });
 }

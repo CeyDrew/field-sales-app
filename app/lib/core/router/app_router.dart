@@ -44,14 +44,26 @@ abstract final class Routes {
 enum AppTab { today, customers, catalog, orders, deliveries, map, sync }
 
 /// Pure redirect rule so it can be tested without a widget tree.
-String? authRedirect(AuthState? state, String location) {
+///
+/// A deep link that hits a gate (locked, signed out) is carried along as
+/// `?from=` and opened once the gate is passed.
+String? authRedirect(AuthState? state, Uri uri) {
+  final location = uri.path;
+  final onGate = Routes._gates.contains(location);
+  final from = onGate
+      ? uri.queryParameters['from']
+      : (location == Routes.today ? null : uri.toString());
+  String gate(String path) => from == null
+      ? path
+      : Uri(path: path, queryParameters: {'from': from}).toString();
+
   final target = switch (state) {
-    null => Routes.splash,
-    SignedOut() => Routes.login,
-    NeedsPin() => Routes.pinSetup,
-    Locked() => Routes.lock,
-    SignedIn(:final user) when Routes._gates.contains(location) =>
-      user.isDriver ? Routes.deliveries : Routes.today,
+    null => gate(Routes.splash),
+    SignedOut() => gate(Routes.login),
+    NeedsPin() => gate(Routes.pinSetup),
+    Locked() => gate(Routes.lock),
+    SignedIn(:final user) when onGate =>
+      from ?? (user.isDriver ? Routes.deliveries : Routes.today),
     SignedIn(:final user)
         when user.isDriver && Routes._salesOnly.any(location.startsWith) =>
       Routes.deliveries,
@@ -60,7 +72,8 @@ String? authRedirect(AuthState? state, String location) {
       Routes.today,
     SignedIn() => null,
   };
-  return target == location ? null : target;
+  if (target == null || Uri.parse(target).path == location) return null;
+  return target;
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -77,8 +90,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: Routes.today,
     refreshListenable: session,
-    redirect: (context, state) =>
-        authRedirect(session.value, state.matchedLocation),
+    redirect: (context, state) => authRedirect(session.value, state.uri),
     routes: [
       GoRoute(
         path: Routes.splash,

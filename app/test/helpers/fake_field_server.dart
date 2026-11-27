@@ -14,6 +14,24 @@ final class FakeFieldServer {
   final Map<String, Map<String, dynamic>> _visits = {};
   final List<String> received = [];
 
+  /// Customers the sync hands out; a field so tests can change them.
+  List<Map<String, dynamic>> customers = [
+    {
+      'id': 1,
+      'code': 'C00001',
+      'name': 'Kahveci Endüstri',
+      'city': 'İstanbul',
+      'address': 'Bağdat Cd. 1',
+      'phone': null,
+      'email': null,
+      'latitude': 40.97,
+      'longitude': 29.06,
+      'creditLimit': 50000,
+      'balance': 1250.5,
+    },
+  ];
+  int logins = 0;
+
   bool online = true;
   int locationPoints = 0;
 

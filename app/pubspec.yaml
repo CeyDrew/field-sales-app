@@ -10,6 +10,7 @@ environment:
 # drift_dev, riverpod_generator, freezed and json_serializable share on the
 # current stable Flutter SDK (which pins meta 1.17).
 dependencies:
+  app_links: ^7.0.0
   connectivity_plus: ^7.3.2
   crypto: ^3.0.8
   dio: ^5.11.1
@@ -17,6 +18,7 @@ dependencies:
   drift_flutter: ^0.2.0
   flutter:
     sdk: flutter
+  flutter_local_notifications: ^22.3.3
   flutter_localizations:
     sdk: flutter
   flutter_map: ^8.3.2
@@ -37,13 +39,17 @@ dependencies:
   signature: ^6.4.0
   url_launcher: ^6.3.3
   uuid: ^4.6.0
+  workmanager: ^0.10.10
 
 dev_dependencies:
+  alchemist: ^0.14.1
   build_runner: ^2.15.1
   drift_dev: 2.31.0
   flutter_test:
     sdk: flutter
   freezed: 3.2.5
+  integration_test:
+    sdk: flutter
   json_serializable: ">=6.11.0 <6.13.1"
   mocktail: ^1.0.5
   riverpod_generator: 4.0.3

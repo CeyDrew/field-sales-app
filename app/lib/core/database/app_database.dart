@@ -24,7 +24,14 @@ part 'app_database.drift.dart';
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
-  factory AppDatabase.open() => AppDatabase(driftDatabase(name: 'field_sales'));
+  // The background sync isolate opens the same file; sharing routes both
+  // through one connection instead of racing on SQLite locks.
+  factory AppDatabase.open() => AppDatabase(
+    driftDatabase(
+      name: 'field_sales',
+      native: const DriftNativeOptions(shareAcrossIsolates: true),
+    ),
+  );
 
   @override
   int get schemaVersion => 1;

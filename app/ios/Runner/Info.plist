@@ -2,6 +2,19 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>FlutterDeepLinkingEnabled</key>
+	<false/>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>dev.ceydrew.field_sales</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fieldsales</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSCameraUsageDescription</key>
 	<string>Teslimat fotoğrafı çekmek ve barkod okumak için kamera kullanılır.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
