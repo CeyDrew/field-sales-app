@@ -58,7 +58,7 @@ final class PullApplier {
         });
 
         for (final order in _list(page['orders'])) {
-          await _mergeOrder(order);
+          await mergeOrder(order);
         }
         await _applyTombstones(_list(page['tombstones']));
 
@@ -78,7 +78,7 @@ final class PullApplier {
   /// A server order replaces the device copy with the same server id or the
   /// same idempotency key, so a device order becomes "the" order once the
   /// server has it, without a duplicate row.
-  Future<void> _mergeOrder(Json json) async {
+  Future<void> mergeOrder(Json json) async {
     final serverId = json['id'] as int;
     final clientRequestId = json['clientRequestId'] as String?;
     final existing =

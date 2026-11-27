@@ -111,5 +111,76 @@
     }
   },
   "syncOfflineHint": "Sunucuya ulaşılamıyor. Çalışmaya devam edebilirsiniz; bağlantı gelince otomatik gönderilir.",
-  "syncNow": "Şimdi senkronla"
+  "syncNow": "Şimdi senkronla",
+  "warehouse": "Depo",
+  "placeOrder": "{count, plural, =0{Ürün seçin} other{Siparişi kaydet · {count} kalem · {total}}}",
+  "@placeOrder": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "stockShortWarning": "stok yetersiz, sunucu eksik işaretler",
+  "decrease": "Azalt",
+  "increase": "Artır",
+  "orderSavedOffline": "Sipariş kaydedildi. Bağlantı varsa hemen, yoksa bağlantı gelince gönderilecek.",
+  "filterAll": "Tümü",
+  "filterPending": "Bekleyen",
+  "filterProblems": "Sorunlu",
+  "orderPendingHint": "Gönderilmeyi bekliyor. Aynı sipariş iki kez gitmez: sunucu işlem anahtarını tanır.",
+  "orderRejectedHint": "Sunucu reddetti: {reason}",
+  "@orderRejectedHint": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "lineShort": "{count} eksik",
+  "@lineShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "total": "Toplam",
+  "cancelOrder": "Siparişi iptal et",
+  "priceChangedTitle": "Fiyatlar değişti",
+  "newTotal": "Yeni toplam: {total}",
+  "@newTotal": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "acceptNewPrices": "Yeni fiyatla onayla",
+  "outboxTitle": "Bekleyen işlemler ({count})",
+  "@outboxTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "outboxEmpty": "Gönderilmeyi bekleyen işlem yok.",
+  "outboxAttempts": "{count}. deneme",
+  "@outboxAttempts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "opOrder": "Sipariş",
+  "opCheckIn": "Ziyaret girişi",
+  "opCheckOut": "Ziyaret çıkışı",
+  "opDeliveryComplete": "Teslimat",
+  "opDeliveryFail": "Teslim edilemedi",
+  "opLocation": "Konum"
 }

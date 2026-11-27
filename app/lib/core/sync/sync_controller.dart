@@ -4,10 +4,12 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:field_sales/core/database/database_provider.dart';
 import 'package:field_sales/core/network/api_failure.dart';
 import 'package:field_sales/core/network/network_providers.dart';
+import 'package:field_sales/core/outbox/outbox_processor.dart';
 import 'package:field_sales/core/sync/pull_applier.dart';
 import 'package:field_sales/core/sync/sync_api.dart';
 import 'package:field_sales/core/sync/sync_engine.dart';
 import 'package:field_sales/features/auth/presentation/session_controller.dart';
+import 'package:field_sales/features/orders/data/orders_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'sync_controller.g.dart';
@@ -25,7 +27,15 @@ final class SyncStatus {
 SyncApi syncApi(Ref ref) => SyncApi(ref.watch(apiClientProvider));
 
 @Riverpod(keepAlive: true)
-OutboxPusher outboxPusher(Ref ref) => () async {};
+OutboxPusher outboxPusher(Ref ref) {
+  final db = ref.watch(appDatabaseProvider);
+  return OutboxProcessor(
+    db: db,
+    api: ref.watch(syncApiProvider),
+    clock: ref.watch(clockProvider),
+    handlers: {OrdersRepository.createType: OrderResultHandler(db)},
+  ).call;
+}
 
 @Riverpod(keepAlive: true)
 SyncEngine syncEngine(Ref ref) => SyncEngine(

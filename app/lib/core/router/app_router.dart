@@ -8,6 +8,9 @@ import 'package:field_sales/features/customers/presentation/customer_detail_scre
 import 'package:field_sales/features/customers/presentation/customers_screen.dart';
 import 'package:field_sales/features/home/presentation/home_shell.dart';
 import 'package:field_sales/features/home/presentation/today_screen.dart';
+import 'package:field_sales/features/orders/presentation/cart_screen.dart';
+import 'package:field_sales/features/orders/presentation/order_detail_screen.dart';
+import 'package:field_sales/features/orders/presentation/orders_screen.dart';
 import 'package:field_sales/features/sync/presentation/sync_screen.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -97,8 +100,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                     routes: [
                       GoRoute(
                         path: 'order',
-                        builder: (context, state) => PlaceholderScreen(
-                          title: (l10n) => l10n.newOrder,
+                        builder: (context, state) => CartScreen(
+                          customerId: int.parse(state.pathParameters['id']!),
                         ),
                       ),
                     ],
@@ -119,13 +122,13 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: Routes.orders,
-                builder: (context, state) =>
-                    PlaceholderScreen(title: (l10n) => l10n.navOrders),
+                builder: (context, state) => const OrdersScreen(),
                 routes: [
                   GoRoute(
                     path: ':localId',
-                    builder: (context, state) =>
-                        PlaceholderScreen(title: (l10n) => l10n.navOrders),
+                    builder: (context, state) => OrderDetailScreen(
+                      localId: int.parse(state.pathParameters['localId']!),
+                    ),
                   ),
                 ],
               ),
