@@ -6,5 +6,34 @@
   "navCatalog": "Katalog",
   "navOrders": "Siparişler",
   "navSync": "Senkron",
-  "comingSoon": "Bu ekran sonraki fazda gelecek."
+  "comingSoon": "Bu ekran sonraki fazda gelecek.",
+  "loginEmail": "E-posta",
+  "loginPassword": "Şifre",
+  "loginSubmit": "Giriş yap",
+  "loginEmailInvalid": "Geçerli bir e-posta girin.",
+  "loginPasswordRequired": "Şifre gerekli.",
+  "loginInvalidCredentials": "E-posta ya da şifre hatalı.",
+  "loginOffline": "Sunucuya ulaşılamıyor. İlk giriş için bağlantı gerekir.",
+  "loginFailed": "Giriş yapılamadı. Tekrar deneyin.",
+  "loginSessionExpired": "Oturumunuz sona erdi. Lütfen yeniden giriş yapın.",
+  "loginDemoAccounts": "Demo hesaplar",
+  "pinLabel": "PIN",
+  "pinSetupTitle": "Uygulama kilidi için 4 haneli PIN belirleyin",
+  "pinConfirmTitle": "PIN'i tekrar girin",
+  "pinUnlockTitle": "Merhaba {name}, devam etmek için PIN girin",
+  "@pinUnlockTitle": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "pinMismatch": "PIN'ler eşleşmedi, baştan girin.",
+  "pinWrong": "PIN hatalı.",
+  "pinAttemptsLeft": "{count, plural, =1{Son 1 deneme hakkı.} other{{count} deneme hakkı kaldı.}}",
+  "@pinAttemptsLeft": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "logout": "Çıkış yap",
+  "lockNow": "Kilitle",
+  "todayGreeting": "Merhaba, {name}",
+  "@todayGreeting": {
+    "placeholders": { "name": { "type": "String" } }
+  }
 }

@@ -11,6 +11,7 @@ environment:
 # current stable Flutter SDK (which pins meta 1.17).
 dependencies:
   connectivity_plus: ^7.3.2
+  crypto: ^3.0.8
   dio: ^5.11.1
   drift: ">=2.31.0 <2.32.0"
   drift_flutter: ^0.2.0
