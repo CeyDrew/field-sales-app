@@ -13,7 +13,7 @@ değişiklikler [erp-data-assistant](https://github.com/CeyDrew/erp-data-assista
 ```bash
 cd app
 flutter pub get
-dart run build_runner build --delete-conflicting-outputs
+dart run build_runner build
 flutter run -t lib/main_dev.dart --dart-define-from-file=config/dev.json
 ```
 

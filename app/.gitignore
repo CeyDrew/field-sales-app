@@ -47,5 +47,6 @@ app.*.map.json
 # Generated sources (build_runner, gen-l10n)
 *.g.dart
 *.freezed.dart
+*.drift.dart
 lib/l10n/generated/
 coverage/

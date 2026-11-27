@@ -1,0 +1,79 @@
+import 'dart:async';
+
+import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:field_sales/core/database/database_provider.dart';
+import 'package:field_sales/core/network/api_failure.dart';
+import 'package:field_sales/core/network/network_providers.dart';
+import 'package:field_sales/core/sync/pull_applier.dart';
+import 'package:field_sales/core/sync/sync_api.dart';
+import 'package:field_sales/core/sync/sync_engine.dart';
+import 'package:field_sales/features/auth/presentation/session_controller.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'sync_controller.g.dart';
+
+final class SyncStatus {
+  const SyncStatus({this.running = false, this.lastError});
+
+  final bool running;
+  final ApiFailure? lastError;
+
+  bool get offline => lastError is NetworkFailure;
+}
+
+@Riverpod(keepAlive: true)
+SyncApi syncApi(Ref ref) => SyncApi(ref.watch(apiClientProvider));
+
+@Riverpod(keepAlive: true)
+OutboxPusher outboxPusher(Ref ref) => () async {};
+
+@Riverpod(keepAlive: true)
+SyncEngine syncEngine(Ref ref) => SyncEngine(
+  db: ref.watch(appDatabaseProvider),
+  api: ref.watch(syncApiProvider),
+  pusher: ref.watch(outboxPusherProvider),
+  clock: ref.watch(clockProvider),
+);
+
+@Riverpod(keepAlive: true)
+class SyncController extends _$SyncController {
+  @override
+  SyncStatus build() => const SyncStatus();
+
+  /// Never throws: the outcome is reflected in [state] and the sync badge.
+  Future<void> syncNow() async {
+    final user = ref.read(sessionControllerProvider).value?.user;
+    if (user == null) return;
+    state = SyncStatus(running: true, lastError: state.lastError);
+    try {
+      await ref.read(syncEngineProvider).sync(userId: user.id);
+      state = const SyncStatus();
+    } on Object catch (e) {
+      state = SyncStatus(lastError: ApiFailure.from(e));
+    }
+  }
+}
+
+@riverpod
+Stream<DateTime?> lastSyncAt(Ref ref) => ref
+    .watch(appDatabaseProvider)
+    .watchMeta(PullApplier.lastPullKey)
+    .map((v) => v == null ? null : DateTime.parse(v).toLocal());
+
+@Riverpod(keepAlive: true)
+Stream<bool> online(Ref ref) => Connectivity().onConnectivityChanged.map(
+  (results) => results.any((r) => r != ConnectivityResult.none),
+);
+
+/// Alive while the signed-in shell is on screen: syncs once on entry and
+/// again whenever connectivity comes back.
+@riverpod
+void syncTriggers(Ref ref) {
+  final controller = ref.read(syncControllerProvider.notifier);
+  unawaited(Future.microtask(controller.syncNow));
+  ref.listen(onlineProvider, (previous, next) {
+    if (next.value == true && previous?.value == false) {
+      unawaited(controller.syncNow());
+    }
+  });
+}

@@ -1,0 +1,32 @@
+# Drift runs in its own target and writes a plain part file (`.drift.dart`)
+# first, so riverpod_generator in the default target can resolve generated
+# row classes such as `Customer` in provider signatures. With the default
+# shared-part setup both run in the same phase and riverpod sees an invalid
+# type.
+targets:
+  drift:
+    auto_apply_builders: false
+    sources:
+      - lib/core/database/app_database.dart
+      - lib/core/database/tables.dart
+    builders:
+      drift_dev:not_shared:
+        enabled: true
+      drift_dev:preparing_builder:
+        enabled: true
+
+  $default:
+    dependencies:
+      - ":drift"
+    sources:
+      include:
+        - $package$
+        - pubspec.yaml
+        - lib/**
+        - test/**
+      exclude:
+        - lib/core/database/app_database.dart
+        - lib/core/database/tables.dart
+    builders:
+      drift_dev:
+        enabled: false

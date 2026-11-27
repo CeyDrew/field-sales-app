@@ -22,18 +22,94 @@
   "pinConfirmTitle": "PIN'i tekrar girin",
   "pinUnlockTitle": "Merhaba {name}, devam etmek için PIN girin",
   "@pinUnlockTitle": {
-    "placeholders": { "name": { "type": "String" } }
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "pinMismatch": "PIN'ler eşleşmedi, baştan girin.",
   "pinWrong": "PIN hatalı.",
   "pinAttemptsLeft": "{count, plural, =1{Son 1 deneme hakkı.} other{{count} deneme hakkı kaldı.}}",
   "@pinAttemptsLeft": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "logout": "Çıkış yap",
   "lockNow": "Kilitle",
   "todayGreeting": "Merhaba, {name}",
   "@todayGreeting": {
-    "placeholders": { "name": { "type": "String" } }
-  }
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "customersSearch": "Ad, kod ya da şehir ara",
+  "catalogSearch": "Ürün adı, SKU ya da barkod ara",
+  "emptyBeforeSync": "Henüz veri yok. İlk senkron için bağlantı gerekir; aşağı çekerek deneyin.",
+  "noResults": "Sonuç yok.",
+  "newOrder": "Sipariş al",
+  "recentOrders": "Son siparişler",
+  "noOrdersYet": "Bu müşteride henüz sipariş yok.",
+  "orderNotSentYet": "Gönderilmedi",
+  "balance": "Cari bakiye",
+  "availableCredit": "Kalan limit",
+  "orderPending": "Bekliyor",
+  "orderConflict": "Fiyat değişti",
+  "orderRejected": "Reddedildi",
+  "orderCancelled": "İptal",
+  "orderConfirmed": "Onaylandı",
+  "orderShipped": "Sevk edildi",
+  "orderDelivered": "Teslim edildi",
+  "stockCount": "{count} {unit}",
+  "@stockCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "syncNever": "Henüz senkron yapılmadı",
+  "syncRunning": "Senkronlanıyor…",
+  "syncOffline": "Çevrimdışı · son senkron {time}",
+  "@syncOffline": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncFailed": "Senkron hatası · son senkron {time}",
+  "@syncFailed": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncDone": "Senkron tamam · {time}",
+  "@syncDone": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncLastAt": "Son senkron: {time}",
+  "@syncLastAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncOfflineHint": "Sunucuya ulaşılamıyor. Çalışmaya devam edebilirsiniz; bağlantı gelince otomatik gönderilir.",
+  "syncNow": "Şimdi senkronla"
 }

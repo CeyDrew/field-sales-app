@@ -28,7 +28,7 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: dart run build_runner build --delete-conflicting-outputs
+      - run: dart run build_runner build
       - run: flutter gen-l10n
       - name: Format
         run: dart format --output=none --set-exit-if-changed $(git ls-files '*.dart')
@@ -55,7 +55,7 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: dart run build_runner build --delete-conflicting-outputs
+      - run: dart run build_runner build
       - run: flutter build apk --release -t lib/main_dev.dart --dart-define-from-file=config/dev.json
       - uses: actions/upload-artifact@v5
         with:
@@ -74,5 +74,5 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: dart run build_runner build --delete-conflicting-outputs
+      - run: dart run build_runner build
       - run: flutter build ios --release --no-codesign -t lib/main_dev.dart --dart-define-from-file=config/dev.json

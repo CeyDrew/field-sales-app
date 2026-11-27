@@ -1,15 +1,18 @@
+import 'package:field_sales/core/sync/sync_controller.dart';
 import 'package:field_sales/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 /// Bottom navigation shell; each tab keeps its own navigation stack.
-class HomeShell extends StatelessWidget {
+class HomeShell extends ConsumerWidget {
   const HomeShell({required this.navigationShell, super.key});
 
   final StatefulNavigationShell navigationShell;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(syncTriggersProvider);
     final l10n = AppLocalizations.of(context);
     return Scaffold(
       body: navigationShell,

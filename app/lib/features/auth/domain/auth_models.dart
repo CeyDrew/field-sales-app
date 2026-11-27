@@ -26,6 +26,7 @@ final class AppUser {
     required this.fullName,
     required this.roles,
     this.salesRepresentativeId,
+    this.driverId,
     this.canSeeFinancials = false,
   });
 
@@ -37,6 +38,7 @@ final class AppUser {
   final String fullName;
   final List<String> roles;
   final int? salesRepresentativeId;
+  final int? driverId;
   final bool canSeeFinancials;
 
   Set<AppRole> get appRoles => roles.map(AppRole.fromServer).nonNulls.toSet();

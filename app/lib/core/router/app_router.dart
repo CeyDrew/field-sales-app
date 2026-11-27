@@ -3,9 +3,12 @@ import 'package:field_sales/features/auth/presentation/login_screen.dart';
 import 'package:field_sales/features/auth/presentation/pin_screen.dart';
 import 'package:field_sales/features/auth/presentation/session_controller.dart';
 import 'package:field_sales/features/auth/presentation/splash_screen.dart';
+import 'package:field_sales/features/catalog/presentation/catalog_screen.dart';
+import 'package:field_sales/features/customers/presentation/customer_detail_screen.dart';
+import 'package:field_sales/features/customers/presentation/customers_screen.dart';
 import 'package:field_sales/features/home/presentation/home_shell.dart';
 import 'package:field_sales/features/home/presentation/today_screen.dart';
-import 'package:field_sales/l10n/generated/app_localizations.dart';
+import 'package:field_sales/features/sync/presentation/sync_screen.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -80,26 +83,64 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
             ],
           ),
-          _placeholderBranch(Routes.customers, (l10n) => l10n.navCustomers),
-          _placeholderBranch(Routes.catalog, (l10n) => l10n.navCatalog),
-          _placeholderBranch(Routes.orders, (l10n) => l10n.navOrders),
-          _placeholderBranch(Routes.sync, (l10n) => l10n.navSync),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.customers,
+                builder: (context, state) => const CustomersScreen(),
+                routes: [
+                  GoRoute(
+                    path: ':id',
+                    builder: (context, state) => CustomerDetailScreen(
+                      customerId: int.parse(state.pathParameters['id']!),
+                    ),
+                    routes: [
+                      GoRoute(
+                        path: 'order',
+                        builder: (context, state) => PlaceholderScreen(
+                          title: (l10n) => l10n.newOrder,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.catalog,
+                builder: (context, state) => const CatalogScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.orders,
+                builder: (context, state) =>
+                    PlaceholderScreen(title: (l10n) => l10n.navOrders),
+                routes: [
+                  GoRoute(
+                    path: ':localId',
+                    builder: (context, state) =>
+                        PlaceholderScreen(title: (l10n) => l10n.navOrders),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.sync,
+                builder: (context, state) => const SyncScreen(),
+              ),
+            ],
+          ),
         ],
       ),
     ],
   );
 });
-
-StatefulShellBranch _placeholderBranch(
-  String path,
-  String Function(AppLocalizations) title,
-) {
-  return StatefulShellBranch(
-    routes: [
-      GoRoute(
-        path: path,
-        builder: (context, state) => PlaceholderScreen(title: title),
-      ),
-    ],
-  );
-}
