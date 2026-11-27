@@ -1,0 +1,9 @@
+.idea/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db
+
+# Kişisel plan ve öğrenme notları (yerel)
+PLAN.md
+docs/notlar/

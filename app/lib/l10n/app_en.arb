@@ -1,0 +1,10 @@
+{
+  "@@locale": "en",
+  "appTitle": "Field Sales",
+  "navToday": "Today",
+  "navCustomers": "Customers",
+  "navCatalog": "Catalog",
+  "navOrders": "Orders",
+  "navSync": "Sync",
+  "comingSoon": "This screen arrives in a later phase."
+}
