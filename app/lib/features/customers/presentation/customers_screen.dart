@@ -40,7 +40,9 @@ class _CustomersScreenState extends ConsumerState<CustomersScreen> {
         ),
       ),
       body: RefreshIndicator(
-        onRefresh: () => ref.read(syncControllerProvider.notifier).syncNow(),
+        onRefresh: () => ref
+            .read(syncControllerProvider.notifier)
+            .syncNow(retryFailed: true),
         child: switch (customers) {
           AsyncData(:final value) when value.isEmpty => _EmptyList(
             text: _query.isEmpty ? l10n.emptyBeforeSync : l10n.noResults,

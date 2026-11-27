@@ -63,7 +63,9 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
         ),
       ),
       body: RefreshIndicator(
-        onRefresh: () => ref.read(syncControllerProvider.notifier).syncNow(),
+        onRefresh: () => ref
+            .read(syncControllerProvider.notifier)
+            .syncNow(retryFailed: true),
         child: switch (products) {
           AsyncData(:final value) when value.isEmpty => ListView(
             children: [

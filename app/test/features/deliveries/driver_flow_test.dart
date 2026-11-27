@@ -15,7 +15,7 @@ import 'deliveries_test.dart' show deliveryJson;
 
 class _IdleSync extends SyncController {
   @override
-  Future<void> syncNow() async {}
+  Future<void> syncNow({bool retryFailed = false}) async {}
 }
 
 void main() {

@@ -55,7 +55,9 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> {
         ),
       ),
       body: RefreshIndicator(
-        onRefresh: () => ref.read(syncControllerProvider.notifier).syncNow(),
+        onRefresh: () => ref
+            .read(syncControllerProvider.notifier)
+            .syncNow(retryFailed: true),
         child: orders.isEmpty
             ? ListView(
                 children: [

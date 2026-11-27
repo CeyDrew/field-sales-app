@@ -48,7 +48,9 @@ class SyncScreen extends ConsumerWidget {
             key: const Key('sync.now'),
             onPressed: status.running
                 ? null
-                : () => ref.read(syncControllerProvider.notifier).syncNow(),
+                : () => ref
+                      .read(syncControllerProvider.notifier)
+                      .syncNow(retryFailed: true),
             icon: const Icon(Icons.sync),
             label: Text(status.running ? l10n.syncRunning : l10n.syncNow),
           ),

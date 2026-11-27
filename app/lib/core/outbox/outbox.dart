@@ -83,6 +83,12 @@ class Outbox {
         OutboxEntriesCompanion(status: Value(OutboxStatus.pending.name)),
       );
 
+  /// Backoff is for a flaky connection. When the connection comes back or
+  /// the user asks, waiting entries are due again right away.
+  Future<void> retryNow() =>
+      (_db.update(_t)..where((e) => e.status.equals(OutboxStatus.failed.name)))
+          .write(const OutboxEntriesCompanion(nextAttemptAt: Value(null)));
+
   Future<void> markSending(Iterable<String> ids) =>
       (_db.update(_t)..where((e) => e.id.isIn(ids))).write(
         OutboxEntriesCompanion(status: Value(OutboxStatus.sending.name)),

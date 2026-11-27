@@ -5,6 +5,7 @@ import 'package:field_sales/core/database/database_provider.dart';
 import 'package:field_sales/core/location/location_pings.dart';
 import 'package:field_sales/core/network/api_failure.dart';
 import 'package:field_sales/core/network/network_providers.dart';
+import 'package:field_sales/core/outbox/outbox.dart';
 import 'package:field_sales/core/outbox/outbox_processor.dart';
 import 'package:field_sales/core/sync/pull_applier.dart';
 import 'package:field_sales/core/sync/sync_api.dart';
@@ -66,9 +67,11 @@ class SyncController extends _$SyncController {
   SyncStatus build() => const SyncStatus();
 
   /// Never throws: the outcome is reflected in [state] and the sync badge.
-  Future<void> syncNow() async {
+  /// [retryFailed] skips the backoff wait, for reconnects and manual syncs.
+  Future<void> syncNow({bool retryFailed = false}) async {
     final user = ref.read(sessionControllerProvider).value?.user;
     if (user == null) return;
+    if (retryFailed) await Outbox(ref.read(appDatabaseProvider)).retryNow();
     state = SyncStatus(running: true, lastError: state.lastError);
     try {
       await ref.read(syncEngineProvider).sync(userId: user.id);
@@ -98,7 +101,7 @@ void syncTriggers(Ref ref) {
   unawaited(Future.microtask(controller.syncNow));
   ref.listen(onlineProvider, (previous, next) {
     if (next.value == true && previous?.value == false) {
-      unawaited(controller.syncNow());
+      unawaited(controller.syncNow(retryFailed: true));
     }
   });
 }

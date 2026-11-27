@@ -75,8 +75,50 @@ final class FakeFieldServer {
           'cursor':
               '00000000000000${_orders.length.toString().padLeft(2, '0')}',
           'hasMore': false,
+          'warehouses': [
+            {
+              'id': 1,
+              'code': 'IST',
+              'name': 'İstanbul Depo',
+              'city': 'İstanbul',
+            },
+          ],
+          'customers': customers,
+          'products': [
+            for (final MapEntry(key: id, value: price) in prices.entries)
+              {
+                'id': id,
+                'sku': 'SKU-$id',
+                'barcode': '86900000000$id',
+                'name': 'Ürün $id',
+                'category': 'Gıda',
+                'unit': 'Adet',
+                'unitPrice': price,
+                'isActive': true,
+              },
+          ],
+          'stock': [
+            for (final MapEntry(key: id, value: qty) in stock.entries)
+              {'productId': id, 'warehouseId': 1, 'quantity': qty},
+          ],
           'orders': _orders.values.map((o) => o['order']).toList(),
         });
+      case '/api/v1/auth/login' || '/api/v1/auth/refresh':
+        logins++;
+        final now = DateTime.now().toUtc();
+        return FakeResponse(200, {
+          'accessToken': 'access-$logins',
+          'accessTokenExpiresAt': now
+              .add(const Duration(minutes: 15))
+              .toIso8601String(),
+          'refreshToken': 'refresh-$logins',
+          'refreshTokenExpiresAt': now
+              .add(const Duration(days: 7))
+              .toIso8601String(),
+          'user': testUser.toJson(),
+        });
+      case '/api/v1/auth/logout':
+        return const FakeResponse(204);
     }
     return const FakeResponse(404);
   }

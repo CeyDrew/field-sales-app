@@ -45,7 +45,9 @@ class TodayScreen extends ConsumerWidget {
         ],
       ),
       body: RefreshIndicator(
-        onRefresh: () => ref.read(syncControllerProvider.notifier).syncNow(),
+        onRefresh: () => ref
+            .read(syncControllerProvider.notifier)
+            .syncNow(retryFailed: true),
         child: ListView(
           padding: const EdgeInsets.only(bottom: 32),
           children: [

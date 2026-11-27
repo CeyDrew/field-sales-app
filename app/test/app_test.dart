@@ -13,7 +13,7 @@ import 'helpers/sync_fixtures.dart';
 
 class _IdleSync extends SyncController {
   @override
-  Future<void> syncNow() async {}
+  Future<void> syncNow({bool retryFailed = false}) async {}
 }
 
 Future<AppDatabase> pumpApp(WidgetTester tester, AuthState state) async {
