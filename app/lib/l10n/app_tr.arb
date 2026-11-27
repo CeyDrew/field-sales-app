@@ -246,5 +246,53 @@
   "completeDelivery": "Teslimatı tamamla",
   "scanTitle": "Barkod okut",
   "torch": "Fener",
-  "scanBarcode": "Barkodla ara"
+  "scanBarcode": "Barkodla ara",
+  "navMap": "Harita",
+  "myLocation": "Konumum",
+  "settings": "Ayarlar",
+  "cancel": "Vazgeç",
+  "unsentOperations": "{count, plural, =1{1 işlem gönderilmeyi bekliyor} other{{count} işlem gönderilmeyi bekliyor}}",
+  "@unsentOperations": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shiftTitle": "Mesai",
+  "shiftOn": "Açık · konum dakikada bir ya da 50 m'de bir kaydediliyor",
+  "shiftOff": "Kapalı · konum kaydedilmiyor",
+  "shiftDenied": "Konum izni yok · uygulama konumsuz çalışıyor",
+  "visitPlan": "Ziyaret planı · {done}/{total}",
+  "@visitPlan": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "noVisits": "Bugün için planlı ziyaret yok.",
+  "checkIn": "Giriş",
+  "checkOut": "Çıkış",
+  "visitNote": "Ziyaret notu",
+  "visitDone": "Ziyaret tamamlandı",
+  "nextStop": "Sıradaki: {name}",
+  "@nextStop": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "logoutWithUnsent": "{count} işlem henüz gönderilmedi. Çıkış yaparsanız cihazda bekler ve aynı hesapla girince gönderilir. Başka hesapla girilirse silinir.",
+  "@logoutWithUnsent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

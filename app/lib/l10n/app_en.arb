@@ -115,5 +115,22 @@
   "completeDelivery": "Complete delivery",
   "scanTitle": "Scan barcode",
   "torch": "Torch",
-  "scanBarcode": "Search by barcode"
+  "scanBarcode": "Search by barcode",
+  "navMap": "Map",
+  "myLocation": "My location",
+  "settings": "Settings",
+  "cancel": "Cancel",
+  "unsentOperations": "{count, plural, =1{1 operation waiting to be sent} other{{count} operations waiting to be sent}}",
+  "shiftTitle": "Shift",
+  "shiftOn": "On · location recorded every minute or 50 m",
+  "shiftOff": "Off · location not recorded",
+  "shiftDenied": "No location permission · the app works without location",
+  "visitPlan": "Visit plan · {done}/{total}",
+  "noVisits": "No visits planned for today.",
+  "checkIn": "Check in",
+  "checkOut": "Check out",
+  "visitNote": "Visit note",
+  "visitDone": "Visit done",
+  "nextStop": "Next: {name}",
+  "logoutWithUnsent": "{count} operations are not sent yet. They stay on the device and are sent when the same account signs in again. Signing in with another account deletes them."
 }

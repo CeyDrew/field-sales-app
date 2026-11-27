@@ -16,6 +16,7 @@ class HomeShell extends ConsumerWidget {
     AppTab.customers,
     AppTab.catalog,
     AppTab.orders,
+    AppTab.map,
     AppTab.sync,
   ];
   static const List<AppTab> driverTabs = [
@@ -67,6 +68,10 @@ class HomeShell extends ConsumerWidget {
               AppTab.deliveries => NavigationDestination(
                 icon: const Icon(Icons.local_shipping_outlined),
                 label: l10n.navDeliveries,
+              ),
+              AppTab.map => NavigationDestination(
+                icon: const Icon(Icons.map_outlined),
+                label: l10n.navMap,
               ),
               AppTab.sync => NavigationDestination(
                 icon: const Icon(Icons.sync),

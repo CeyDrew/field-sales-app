@@ -15,6 +15,7 @@ final class FakeFieldServer {
   final List<String> received = [];
 
   bool online = true;
+  int locationPoints = 0;
 
   /// Applies the next push, then drops the connection before answering:
   /// the classic "did my order go through?" case.
@@ -125,6 +126,14 @@ final class FakeFieldServer {
         };
         _orders[id] = response;
         return {'id': id, 'status': 'applied', 'data': response};
+      case 'location.batch':
+        final points = (payload['points'] as List).length;
+        locationPoints += points;
+        return {
+          'id': id,
+          'status': 'applied',
+          'data': {'accepted': points, 'duplicates': 0},
+        };
       case 'visit.checkIn' || 'visit.checkOut':
         if (_visits.containsKey(id)) return {'id': id, 'status': 'duplicate'};
         _visits[id] = payload;

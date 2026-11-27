@@ -11,7 +11,9 @@ import 'package:field_sales/features/deliveries/presentation/deliveries_screen.d
 import 'package:field_sales/features/deliveries/presentation/delivery_detail_screen.dart';
 import 'package:field_sales/features/deliveries/presentation/proof_screen.dart';
 import 'package:field_sales/features/home/presentation/home_shell.dart';
+import 'package:field_sales/features/home/presentation/settings_screen.dart';
 import 'package:field_sales/features/home/presentation/today_screen.dart';
+import 'package:field_sales/features/map/presentation/map_screen.dart';
 import 'package:field_sales/features/orders/presentation/cart_screen.dart';
 import 'package:field_sales/features/orders/presentation/order_detail_screen.dart';
 import 'package:field_sales/features/orders/presentation/orders_screen.dart';
@@ -30,6 +32,7 @@ abstract final class Routes {
   static const catalog = '/catalog';
   static const orders = '/orders';
   static const deliveries = '/deliveries';
+  static const map = '/map';
   static const sync = '/sync';
   static const scan = '/scan';
 
@@ -38,7 +41,7 @@ abstract final class Routes {
 }
 
 /// Shell branches in a fixed order; the shell shows a role's subset.
-enum AppTab { today, customers, catalog, orders, deliveries, sync }
+enum AppTab { today, customers, catalog, orders, deliveries, map, sync }
 
 /// Pure redirect rule so it can be tested without a widget tree.
 String? authRedirect(AuthState? state, String location) {
@@ -115,6 +118,12 @@ GoRoute _routeFor(AppTab tab) => switch (tab) {
   AppTab.today => GoRoute(
     path: Routes.today,
     builder: (context, state) => const TodayScreen(),
+    routes: [
+      GoRoute(
+        path: 'settings',
+        builder: (context, state) => const SettingsScreen(),
+      ),
+    ],
   ),
   AppTab.customers => GoRoute(
     path: Routes.customers,
@@ -166,6 +175,10 @@ GoRoute _routeFor(AppTab tab) => switch (tab) {
         ],
       ),
     ],
+  ),
+  AppTab.map => GoRoute(
+    path: Routes.map,
+    builder: (context, state) => const MapScreen(),
   ),
   AppTab.sync => GoRoute(
     path: Routes.sync,

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:field_sales/core/database/database_provider.dart';
+import 'package:field_sales/core/location/location_pings.dart';
 import 'package:field_sales/core/network/api_failure.dart';
 import 'package:field_sales/core/network/network_providers.dart';
 import 'package:field_sales/core/outbox/outbox_processor.dart';
@@ -31,17 +32,24 @@ SyncApi syncApi(Ref ref) => SyncApi(ref.watch(apiClientProvider));
 @Riverpod(keepAlive: true)
 OutboxPusher outboxPusher(Ref ref) {
   final db = ref.watch(appDatabaseProvider);
-  return OutboxProcessor(
+  final clock = ref.watch(clockProvider);
+  final pings = LocationPingStore(db);
+  final processor = OutboxProcessor(
     db: db,
     api: ref.watch(syncApiProvider),
-    clock: ref.watch(clockProvider),
+    clock: clock,
     handlers: {OrdersRepository.createType: OrderResultHandler(db)},
     directSenders: {
       DeliveriesRepository.proofType: ProofUploader(
         ref.watch(apiClientProvider),
       ).call,
     },
-  ).call;
+  );
+  return () async {
+    await pings.flushToOutbox(clock());
+    await processor();
+    await pings.prune(clock());
+  };
 }
 
 @Riverpod(keepAlive: true)
